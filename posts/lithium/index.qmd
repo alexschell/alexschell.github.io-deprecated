@@ -1,0 +1,56 @@
+---
+title: "Lithium experiment analysis plan"
+date: "2015-03-20"
+description: "Pre-registered analysis plan for a self-experiment with low-dose lithium orotate."
+categories: [statistics, self-experimentation]
+---
+
+The following is an analysis plan for my self-experiment with low-dose lithium. I'm writing this up on 3/20/2015, five days after the experiment ended, and before I look at my active/placebo treatment labels.
+
+### Background
+
+The aim of the experiment is to estimate the effect of daily 5 mg lithium (from 125 mg lithium orotate) on my mood level (this is essentially what gwern also measured in [his experiment](http://www.gwern.net/Nootropics#lithium-experiment), which inspired my present effort). I used a random-blocks design similar to gwern's, except that my blocks were 14 days long instead of 7.
+
+I prepared actives (lithium tablets inside 000 gelatin capsules, plus choline citrate as a filler) and placebos (000 capsules filled with choline citrate). Each was split into sets of 15 capsules, which were then individually wrapped in aluminum foil, shuffled around in a bag, and refrigerated. Whenever it was time for a new block, I blindly transferred a set of 15 capsules to an opaque bottle. Every morning I'd then blindly take a capsule. The 15th capsule from each block served as the label for that block, so I saved these at the end of each block (this was also blinded of course).
+
+I measured my mood level on a 1–5 scale (3 being neutral) at random times of the day via [TagTime](http://messymatters.com/tagtime/).
+
+### Analysis
+
+I decided to use an approach slightly more involved than gwern's t-test: broadly, I'll construct a daily time series of my average mood, which I'll regress on the lithium treatment variable and a time trend. The rest of this section describes the planned analysis in more detail.
+
+#### Mood data
+
+The mood data points will be aggregated to an evenly-spaced time series by taking a simple average for every day (the between-day boundary is 6 AM). Linear interpolation will be used to fill in missing values (days with no data points).
+
+#### Treatment and (un)blinding
+
+I'll use a dummy variable $I_t$ for lithium exposure (1 for lithium, 0 for placebo or no lithium).
+
+There were some instances of accidental unblinding as well as days on which I missed my dose. I define another dummy variable $U_t$ to indicate days affected by unblinding, i.e. days on which I knew what was in the current block, or days I forgot to take the capsules. I'll include the interaction dummy variables $I_t U_t$ (unblinded, lithium) and $(1-I_t) U_t$ (unblinded, no lithium) in the regression to control for unblinding. I expect that lithium has a placebo effect, in which case $I_t U_t$ and $(1-I_t) U_t$ will respectively have positive and negative coefficients.
+
+#### Time trend
+
+To control for exogenous fluctuations in my mood that are unrelated to the lithium treatment, I'll add a polynomial time trend to the regression. The degree of the polynomial will be at most 4; within this range the degree will be selected based on AIC.
+
+#### Basic specification
+
+Putting together all of the above, the basic regression model will be as follows:
+
+$$y_t = \alpha + \sum_{i=1}^d {\beta_i t^i} + \gamma I_t + \delta_1 I_t U_t + \delta_2 (1-I_t) U_t + \epsilon_t$$
+
+where $t$ is a time index, $d$ is the degree of the polynomial time trend, and $\epsilon_t \sim (0,\sigma^2)$. Here, $\gamma$ is the effect of lithium on mood level.
+
+Finally, a few extensions and robustness checks:
+
+- I'll also run a simple t-test like gwern did, comparing mood on lithium with mood off lithium (excluding observations affected by unblinding).
+
+- The above model doesn't take into account any delayed onset and elimination of lithium. It's more plausible to suppose that the effect of lithium builds up and subsides gradually (lithium has a relatively long half-life). One way to model this is to include lags of the treatment variable in the regression, like so:
+
+  $$y_t = \alpha + \sum_{i=1}^d {\beta_i t^i} + \sum_{j=0}^f {\gamma_j I_{t-j}} + \delta_1 I_t U_t + \delta_2 (1-I_t) U_t + \epsilon_t$$
+
+  where the number of lags $f$ will be at most 5 and otherwise chosen by AIC. The treatment effect will be $\sum_{j=0}^f \gamma_j$ in this case. I expect I'll find this estimate more believable than the estimate from the simpler specification. For the t-test, a crude way to correct for delayed effects is to simply offset the treatment dummy from mood measurements (let's say by 3 days).
+
+- If the residuals of the basic model above exhibit first-order autocorrelation (statistically significant at the 5% level), I'll add an AR(1) term to the regression. The treatment effect will then be given by $\frac{\gamma}{1-\phi}$, where $\phi$ is the autoregressive parameter.
+
+The estimates I'm most interested in are $\hat{\gamma}$ from the basic model and $\sum_{j=0}^f \hat{\gamma_j}$ from the model including lags of the treatment indicator. Any other estimates or analyses are of secondary interest and I won't use them for hypothesis testing (though I may report test output).

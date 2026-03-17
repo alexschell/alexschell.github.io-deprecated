@@ -1,0 +1,13 @@
+---
+title: "Optimizing sample size the economic way"
+date: "2015-06-01"
+description: "Applying the concept of value of information to the problem of valuing and optimizing research designs. A detailed tutorial in R."
+categories: [R, statistics, decision theory]
+draft: true
+---
+
+::: {.callout-note}
+This post is being migrated from the original HTML version. Full content coming soon.
+:::
+
+I apply the concept of *value of information* to the problem of valuing and optimizing research designs, focusing squarely on the economic costs and benefits of obtaining more information. A detailed tutorial in R is provided.

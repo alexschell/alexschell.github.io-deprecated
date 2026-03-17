@@ -1,0 +1,20 @@
+---
+title: "About"
+toc: false
+---
+
+## Contact
+
+The preferred way to contact me is by email: schell dot alex at gmail dot com
+
+You can also send me anonymous feedback at [sayat.me/alexschell](http://sayat.me/alexschell).
+
+## Miscellaneous Projects
+
+**2016**
+
+An R implementation of [cubic spline interpolation](https://www.ons.gov.uk/ons/guide-method/user-guidance/index-of-services/index-of-services-annex-c--the-cubic-spline-interpolation-method.pdf) for temporal disaggregation of flow or index time series: [splint.R](https://github.com/alexschell/misc-R/blob/master/splint.R)
+
+**Philosophy**
+
+[Cosmological Fine-Tuning and the Inverse Gambler's Fallacy](files/fta.pdf): An attempt to resist Roger White's [argument](http://web.mit.edu/rog/www/papers/fine_tuning.pdf) that the fine-tuning argument for multiple universes rests on a fallacy.

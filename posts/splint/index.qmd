@@ -1,0 +1,14 @@
+---
+title: "Cubic spline interpolation for temporal disaggregation"
+date: "2016-01-01"
+description: "An R implementation of cubic spline interpolation for temporal disaggregation of flow or index time series."
+categories: [R, time series, statistics]
+draft: true
+---
+
+::: {.callout-note}
+This post is being migrated from the original HTML version. Full content coming soon.
+The R implementation is also available on GitHub: [splint.R](https://github.com/alexschell/misc-R/blob/master/splint.R)
+:::
+
+A walkthrough of cubic spline interpolation for temporal disaggregation, with an R implementation.
